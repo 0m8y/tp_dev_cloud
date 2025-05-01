@@ -1,0 +1,58 @@
+Name:             poc-app-6d5867b468-sk8j2
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             minikube/192.168.49.2
+Start Time:       Thu, 01 May 2025 20:56:50 +0200
+Labels:           app=poc
+                  pod-template-hash=6d5867b468
+Annotations:      <none>
+Status:           Pending
+IP:               10.244.0.7
+IPs:
+  IP:           10.244.0.7
+Controlled By:  ReplicaSet/poc-app-6d5867b468
+Containers:
+  poc-container:
+    Container ID:   
+    Image:          poc-fastapi:latest
+    Image ID:       
+    Port:           8000/TCP
+    Host Port:      0/TCP
+    State:          Waiting
+      Reason:       CreateContainerConfigError
+    Ready:          False
+    Restart Count:  0
+    Environment:
+      DB_HOST:      <set to the key 'DB_HOST' of config map 'configmap'>      Optional: false
+      DB_PORT:      <set to the key 'DB_PORT' of config map 'configmap'>      Optional: false
+      DB_NAME:      <set to the key 'DB_NAME' of config map 'configmap'>      Optional: false
+      DB_USER:      <set to the key 'DB_USER' of config map 'configmap'>      Optional: false
+      DB_PASSWORD:  <set to the key 'DB_PASSWORD' of config map 'configmap'>  Optional: false
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-c8z5m (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-c8z5m:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason          Age               From               Message
+  ----     ------          ----              ----               -------
+  Normal   Scheduled       48s               default-scheduler  Successfully assigned default/poc-app-6d5867b468-sk8j2 to minikube
+  Normal   SandboxChanged  47s               kubelet            Pod sandbox changed, it will be killed and re-created.
+  Normal   Pulled          3s (x7 over 48s)  kubelet            Container image "poc-fastapi:latest" already present on machine
+  Warning  Failed          3s (x7 over 48s)  kubelet            Error: configmap "configmap" not found
