@@ -46,5 +46,6 @@ def get_instruments():
 def generate_cpu_load():
     end_time = time.time() + 180
     while time.time() < end_time:
-        [x**2 for x in range(10000)]
+        for _ in range(1000):
+            _ = [x**2 for x in range(100000)]
     return {"message": "CPU load simulated for 3 minutes"}
