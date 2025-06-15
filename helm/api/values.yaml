@@ -1,0 +1,25 @@
+replicaCount: 1
+
+image:
+  repository: poc-fastapi
+  tag: latest
+  pullPolicy: Never
+
+service:
+  type: ClusterIP
+  port: 8000
+
+resources: {}
+
+env:
+  DB_HOST: mysql
+  DB_PORT: "3306"
+  DB_NAME: instrumentsdb
+  DB_USER: root
+  DB_PASSWORD: password
+
+autoscaling:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 50
